@@ -96,9 +96,9 @@ Young Generation = Eden + Survivor space
 Survivor space = s0 + s1
 
 - Whenever an object is created it is first stored in young generation, now it might happen some are unreferenced and some are referenced
-- After a certain time GC will run, it will see whoever is unreferenced, it will delete those, now whoever is referenced will be moved to either s0 or s1 (Mark and Sweeep Algorithm)
+- After a certain time GC will run, it will see whoever is unreferenced, it will delete those, now whoever is referenced will be moved to either s0 or s1 (Mark and Sweep Algorithm)
 - Next time again some new objects might be created and stored in young generation, again when GC will happen, same process will be followed, along with that whoever is stored in s0 will be moved to s1 and vice versa (alternate every time)
-- Now when objects are moving between s0 and s1, it's age increase every time, once it reaches a threshold it is "promoted" means, it is moved to old generation area
+- Now when objects are moving between s0 and s1, it's age increase every time, once it reaches a threshold it is "promoted" means, it is moved to old generation area (in java 8, threshold is 15)
 
 Important - Whenever GC is run in young generation, it is called as Minor GC and whenever it is running in new generation it is called Major GC
 
@@ -221,6 +221,10 @@ MyAbstractClass obj = new MyAbstractClass() {
 Generic Method:
 You can make a method generic without making it's class generic
 public <T> void run(T x) {}
+
+Calling can be done by any one of the ways:
+obj.<String>run("Hello");
+obj.run(10.5);
 
 Upper Bound for Generic:
 <T extends Number> - it means that T can be anything which is child of Number class
@@ -491,8 +495,6 @@ yield requires that someone should catch the value at LHS
 |       COLLECTIONS        |
 +--------------------------+
 
-queue interface cannot store NULL value
-
 In deque interface, add, remove, get can throw exception if you do some invalid operation, so instead use offer, poll and peek methods
 
 PriorityQueue and ArrayDeque cannot store NULL values
@@ -573,7 +575,7 @@ Map<K,V> mp = Collections.synchronizedMap(new LinkedHashMap<>());
 
 It is a sorted version of hashmap which maintains ascending order of keys when storing enteries, It internally uses Red Black Tree
 
-SortedMap methods : heapMap(till which key), tailMap(from which key), firstKey(), lastKey()
+SortedMap methods : headMap(till which key), tailMap(from which key), firstKey(), lastKey()
 
 NavigableMap methods : lowerEntry(key), lowerKey(key), floorEntry(key), floorKey(key), ceilingEntry(key), ceilingKey(key), higherEntry(key), higherKey(key), firstEntry(), lastEntry() etc
 
@@ -852,7 +854,7 @@ In this, only a single thread is there, and it will be alive even if idle, queue
 
 iv. Work Stealing Pool Executor
 
-It is used to create fork-join pool, It is a kind of pool which creates some threads which we mention / equal to available threads. These threads are used to perform recursive tasks
+It is used to create fork-join pool, It is a kind of pool which creates some threads which we mention / equal to available processors. These threads are used to perform recursive tasks
 
 Working of fork-join pool
 1. In this we maintain a submission queue where tasks are allocated, if any thread is idle they will pick up the task and proceed with it
@@ -1008,7 +1010,7 @@ Remember you can add && but || is not allowed, as it creates ambiguity
 ==> Enchanced Switch Case
 
 In java 21, another update came for switch case
-- It can support object matching as well, it works in relation with instanceof operator, if you pass switch(obj), then the cases can look like "case Integer x" which means if obj is Integer then x variable will be initialized with that obj value
+- It can support object matching as well, it works in combination with instanceof operator, if you pass switch(obj), then the cases can look like "case Integer x" which means if obj is Integer then x variable will be initialized with that obj value
 
 Now, let's say you have switch(obj), then you can only include all its classes in the same tree branch in which this object belongs
 

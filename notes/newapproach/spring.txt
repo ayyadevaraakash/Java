@@ -84,7 +84,7 @@ Circular Dependency
 - Suppose there are two classes, Order and Invoice, so in Invoice class, we can create a variable of order type without @Autowired or constructor, now when order class is invoked, it can create an object of type invoice without any problem, once order is created we can use @PostConstruct and set "this" to Invoice class
 
 Unsatisfied Dependency problem
-- Suppose we have a class Invoice, and we there's a dependency of Order order, now Order is a interface, so while initialization, which concrete implementation of Order to choose, for this you can use @Primary annotation of one of the concrete classes, Another approach is to using @Qualifier annotation and give a name, so you can use the same @Qualifier annotation while autowiring
+- Suppose we have a class Invoice, and there's a dependency of Order order, now Order is a interface, so while initialization, which concrete implementation of Order to choose, for this you can use @Primary annotation of one of the concrete classes, Another approach is to using @Qualifier annotation and give a name, so you can use the same @Qualifier annotation while autowiring
 
 +------------------+
 |    BEAN SCOPE    |
@@ -207,7 +207,7 @@ Advice --> block of code which is executed when some pointcut matches is called 
 We have already seen @Before, @After is self explanatory, now let's see @Around,
 
 @Around(pointcut expression)
-public void aroundMethod(ProceedingJointPoint joinPoint) throws Exception {
+public void aroundMethod(ProceedingJoinPoint joinPoint) throws Exception {
 	// do something before method invocation
 	joinPoint.proceed();
 	// do something after method invocation

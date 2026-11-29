@@ -451,3 +451,41 @@ DB -> get() -> store in L1 -> give back to user
 Managed -> remove() -> removed in L1 -> flust() -> remove in DB
 
 Detached -> merge() -> Managed
+
+In dispatcher servlet internal code, for every HTTP request, a new entityManager is created, so new persistence context for each API hit
+
+==> Second Level L2 Cache
+
+There are several dependencies required for enablement of second level cache
+1. ehcache - It is a provider which provides L2 cache feature
+2. cache-api - It is a interface on top of ehcache which provides methods to interact with ehcache
+3. hibernate-jcache - There are many annotations provided by cache-api such as @Cache etc which hibernate cannot understand, so hibernate-jcache acts as a bridge between hibernate and cache-api
+
+==> Entity
+
+@Table(name, schema) - In db, schema is just like a folder to group tables, there by we can give rights and avoid naming conflicts
+
+We already know that we can annotate a field using @Id annotation if we want to make it a primary key, but what if we have a composite primary key (combination of 2 columns)? We can achieve it via two ways
+
+1. Using @IdClass and @Id
+
+We have to create a separate class and make it "implements SERIALIZABLE" and create fields which are part of composite primary key, Also we have to override equals and hashcode
+
+Now, In our entity class, we have to annotate it with @IdClass(ClassCreated.class) and then use multiple @Id on fields
+
+2. Using @Embeddable and @EmbeddedId
+
+We have to create a separate class, annotate it with @Embeddable and make it "implements SERIALIZABLE" and create fields which are part of composite primary key, Also we have to override equals and hashcode
+
+Now, in our entity class we have to create a object of that class and annotate it with @EmbeddedId
+
+Keys in DBMS:
+
+1. super key - it is an attribute or set of attributes which can uniquely identify a row in a table
+2. candidate key - minimal super key
+3. primary key - candidate key selected by DBA
+4. alternate key - candidate key which was not selected as primary key
+5. foreign key - an attribute in a table which refers to the primary key of another table
+6. composite key - it is a super key which is formed by two or more attributes
+7. unique key - values in that attribute or set of attributes should be unique
+8. surrogate key - It is a primary key which has no meaning to real world, but still created for db purpose

@@ -489,3 +489,88 @@ Keys in DBMS:
 6. composite key - it is a super key which is formed by two or more attributes
 7. unique key - values in that attribute or set of attributes should be unique
 8. surrogate key - It is a primary key which has no meaning to real world, but still created for db purpose
+
+==> Hibernate Mappings
+
+One To One Unidirectional
+
+class UserDetails:
+	@OneToOne(cascade, fetch)
+	private UserAddress address
+	
+class UserAddress:
+	private Integer id
+	
+Here, In the first class table, we will see another column added which is the primary key of the second table, by default it will give the column name as per underscore convention, but if we want more control then we can also write @JoinColumn annotation
+
+@OneToOne(cascade, fetch)
+@JoinColumn(name, referencedColumnName)
+private UserAddress address
+
+Now, what if the second table has a composite key? We have to use @JoinColumns annotation
+
+@OneToOne(cascade, fetch)
+@JoinColumns({
+	@JoinColumn(name, referencedColumnName),
+	@JoinColumn(name, referencedColumnName)
+})
+private UserAddress address
+
+Cascade Types --> If some operation is performed on parent, what effect will be there on child
+persist -> save
+merge -> update
+remove -> delete
+refresh -> fetch directly from db (not used much)
+detach -> removed from tracking of persistence context (not used much)
+
+Eager Loading --> If parent entity is fetched, child entity will also get fetched immediately
+default for __ToOne, On the other hand there is lazy loading which does the opposite and it is default one for __ToMany
+
+Now if we keep fetch type lazy, and try to return the response in JSON, it will give error because jackson don't know how to serialize the missing fields, for this you can use @JsonIgnore on the field which is LAZY, but it will disable this field even in EAGER fetch, another solution is to use DTO and only return those fields which are available
+
+One To One Bidirectional
+
+In this approach, both classes have a field which can retrieve other class
+
+class UserDetails:
+	@OneToOne(cascade, fetch)
+	@JoinColumn(name, referencedColumnName)
+	private UserAddress address
+	
+class UserAddress:
+	@OneToOne(mappedBy, fetch)
+	private UserDetails userDetails
+	
+Now UserDetails is the owner side and UserAddress is the inverse side, so only owning side table will contain a extra column for foreign key, but now UserAddress has capability to fetch UserDetails
+
+Now, think for a while, no matter what entity you return it will take you to infinite recursion, to solve that you can add any one of these annotations to the connector fields
+
+@JsonManagedReference - to the owning side
+@JsonBackReference - to the inverse side
+
+second solution is to use an annotation on class level itself
+
+@JsonIdentityInfo(generator, property)
+class UserDetails:
+
+@JsonIdentityInfo(generator, property)
+class UserAddress:
+
+by using this Jackson gives some unique identity to the entity so repeated serialization won't happen
+
+One To Many Unidirectional
+
+If you take some time and think, foreign key should be maintained in the "many" side, but by default it creates a new table to hold the mapping if you just write @OneToMany, but what if we want to maintain it in the second table itself with the addition of a new foreign key column?
+
+class A:
+	@OneToMany(cascade)
+	@JoinColumn(name, referencedColumnName)
+	private List<B>
+	
+class B:
+
+It will create a foreign key column in table B, so be aware that referencedColumnName is primary key of A itself, In LAZY fetch, please take care of fetching the lazy fields
+
+Orphan Removal - Let's say order is associated with 4 products, now I will update that order with 3 products, so 1 product is left, It will not get removed from DB automatically, if you want to remove it then you have to make @OneToMany(orphanRemoval=true)
+
+Similary you can think of One To Many Bidirectional and Many to Many relationship, I am not writing it here to avoid confusion, It is more of a practical thing when the situation comes up

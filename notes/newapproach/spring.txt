@@ -574,3 +574,38 @@ It will create a foreign key column in table B, so be aware that referencedColum
 Orphan Removal - Let's say order is associated with 4 products, now I will update that order with 3 products, so 1 product is left, It will not get removed from DB automatically, if you want to remove it then you have to make @OneToMany(orphanRemoval=true)
 
 Similary you can think of One To Many Bidirectional and Many to Many relationship, I am not writing it here to avoid confusion, It is more of a practical thing when the situation comes up
+
+N+1 problem
+
+Suppose there are alot of User objects and each user object has a List<Address>, so if we write a query to fetch all User objects then due to EAGER loading, all List<Address> for each user should be fetched, but in this specific case we will observe that such thing will not happen, instead, JPQL will first do 1 query for fetching all User info and then N query for corressponding List<Address> for each user, this is called as N+1 problem
+
+solution to N+1 problem:
+1. JOIN FETCH
+using join fetch in jpql will result in a single query which will fetch all columns from parent as well as child table
+
+2. Use @BatchSize(size=10) on the field List<Address>, here the difference is, it will make 1 query for fetching all parent level objects, then for 10 parents, it will fetch List<Address> at a single query
+
+3. @EntityGraph(attributePaths="addressList"), It works in derived queries, it fetches everything at a single attempt
+
+"@Modifying" is required when firing a JPQL other than select because JPA expects default as SELECT query
+
+If in a single method, you do,
+findById() -> It will return and store in L1
+deleteById() -> It will directly delete in DB (bulk delete only)
+findById() -> It will return from L1
+
+If you want to flush the changes immediately to DB,
+@Modifying(flushAutomatically=true, clearAutomatically=true)
+
+@NamedQuery annotation is used to save a specific query with a name
+@NamedQuery(name, query), it is a class-level annotation written on top of entity class itself
+
+We already know about native query, it will work if we do "select *", but what if we want only some columns, then we have two options:
+1. @SqlResultSetMapping and @NamedNativeQuery
+2. Take result back in Object[] and map it properly
+
+Native Query also supports dynamic native query by using StringBuilder and entityManager.createNativeQuery syntax, Pagination and Sorting is also available in native query
+
+JPA also has criteria API which supports type-safe dynamic query building, There is a class CriteriaBuilder which provides inbuilt methods like .from(), .equal() etc with some syntax
+
+Criteria API results in a lot of code boilerplate, so we have specification API where in boilerplate is reduced, We can refer the syntax from internet

@@ -609,3 +609,41 @@ Native Query also supports dynamic native query by using StringBuilder and entit
 JPA also has criteria API which supports type-safe dynamic query building, There is a class CriteriaBuilder which provides inbuilt methods like .from(), .equal() etc with some syntax
 
 Criteria API results in a lot of code boilerplate, so we have specification API where in boilerplate is reduced, We can refer the syntax from internet
+
+==> Spring Security
+
+Common attacks:
+CSRF - In this, user is already authenticated in one tab and its cookie is stored in browser, now let's say user opened a new tab and pressed some link, that link will call the authenticated server with some malicious request, and since we are using a browser, cookie will be attached automatically so server will think it's a geniune request. Solution is to attach a CSRF token as well, and store it in such a way that only that tab can access
+
+XSS - In this, suppose a website is giving a feature to comment, attacker can put a script in comment and when GET api will get called for all other people then automatically this script will also run and result in attack, solution is to properly validate the comment comming
+
+CORS - This is a security measure which blocks request from other domain to hit a server which is hosted on another domain, Although if frontend and backend are hosted on two different servers, we can allow the specific domain in backend code
+
+SQL Injection - If we are directly using user input in SQL queries then its a risk because what if you are using it somewhere in where clause and use enters " OR 1=1" so all rows will come
+
++------------------------+
+|    SPRING SECURITY     |
++------------------------+
+
+When we add spring security package and start our spring app we get default username as "user" and default password will be printed on the terminal, these are configured in SecurityProperties.java, UserDetailsServiceAutoConfiguration.java and InMemoryUserDetailsManager.java
+
+To control user creation we can use any of the below methods:
+
+1. we can write username, password and roles in application.properties, it uses reflectionAPI and set it
+
+2. we can create a config file and return a bean of type UserDetailsService <<Interface>>, create users and return object of InMemoryUserDetailsManager
+
+In this approach, we have to write {noop}, {bcrypt}, {sha256} etc before password to show the encryption logic used in password
+
+If we don't provide any password encoder bean then the request will be given to "DelegatingPasswordEncoder", else whatever encoder you are using, it will be delegated to that, example "BcryptPasswordEncoder" and we don't even have to write the {} thing
+
+3. Storing username and password in database
+
+Create a table for storing the details UserAuthEntity implements UserDetails, and create fields that you want to store, also create repository for the same to findByUsername
+
+Now, we have successfully stored the details, when the time comes to login, control will go to the class which implements UserDetailsService, it will have loadUserByUsername() method which should return the appropriate user from database
+
+Now,
+
+How to exclude an endpoint from spring security?
+In config class, you have to return a bean of SecurityFilterChain in which you can do the configuration of paths, csrf etc

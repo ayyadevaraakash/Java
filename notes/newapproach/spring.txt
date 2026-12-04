@@ -647,3 +647,21 @@ Now,
 
 How to exclude an endpoint from spring security?
 In config class, you have to return a bean of SecurityFilterChain in which you can do the configuration of paths, csrf etc
+
+==> Form Based Authentication
+
+It is a stateful authentication method, which means server stores the session so that the user does not have to send the username and password everytime, when authentication succeeds JSESSIONID will be created and stored in servlet and also given to frontend to store as cookie, frontend has to send it with every request, this is default security algorithm in spring security
+
+Disadvantages are it is vulnerable to csrf attacks, session management is a overhead, database load
+
+==> Basic Authentication
+
+It is a stateless authentication method, here server does not store any data, incoming request should hold the username and password in base64 encoded format
+
+Understand that if some attacker will intercept and get the base64 data, he/she can easily decode the base64 encoded data
+
+credentials are passed in authorization headers as Authorization: Basic <base64 username:password>
+
+It is sent in headers because it's a standard which all clients and companies follow, also if we send it in body then we have a problem in GET APIs
+
+Disadvantages are if HTTPS is not enforced, attacker can intercept and decode. Not suitable to large scale application as sending credentials creates overhead

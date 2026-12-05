@@ -673,3 +673,48 @@ Base64(Header) . Base64(Payload) . Base64( RSA( Base64(Header) . Base64(Payload)
 challenges with JWT:
 - token can be used by wrong people until expiry
 
+In general note after realization - JWT implementation is a sequence of steps that we have to follow, I am just writing some points but it will be clear only after implementing it fully and revising the tutorial
+
+LOGIN (getting the jwt token) flow
+
+security filter --[pass(AuthManager, JwtUtil)]--> JwtFilter ---[daoAuthProvider]---> end
+
+VALIDATION OF OTHER APIs
+
+security filter --[pass(AuthManager)]--> JwtValidationFilter ---[JwtAuthenticationProvider]---> end
+
+There may be a lot of filters, if you create a filter, on the first line check for URL which you want to intercept, if it's the URL then do something else doFilter() and pass to next filter,
+
+now suppose it's the URL of our interest then extract whatever you want and create such a token object that when called by authenticationManager.authenticate(obj), it should be caught in some authenticationProvider
+
+UsernamePasswordAuthenticationToken obj -> DaoAuthenticationProvider
+
+so if we want to use our own Authentication Manager then we have to create object of our own class and make our provider support that class
+
+==> Method Level Security
+
+In controller class, if you want to secure any method according to its authorization, then you can write @PreAuthorize("hasRole('USER') and hasAuthority('ORDER_READ')"), it will authorize before executing the method, There is another flavour of it, which is PostAuthorize, which executes the method but before returning, it will check for the authorization
+
+Moreover, for enabling these two annotations you have to give a class level annotation on your security config class as @EnableMethodSecurity(prePostEnabled = true)
+
+==> Actuator
+
+We can create our own actuator by using @Endpoint(id="custom endpoint name") at class level, then our new endpoint will be /actuator/{name given}, Also its definition can be written in that class itself
+
+==> Configuration Properties
+
+If we have a lot of properties to pick from application properties, then instead of using @Value annotation, we can create a java file and link it to application properties, then we can use this java class to fetch the properties very easily
+
+@ConfigurationProperties(prefix = "user")
+class UserConfigurations:
+	string db
+	int port
+	
+user.db = "mysql"
+user.port = 4040
+
+and then that class can be injected in any java file and used, Also in UserConfigurations class we can use validations on fields
+
+In this technique, nested properties, lists, map etc are also possible. One more thing to note is, suppose we want to make all fields as final which is expected in most scenarios, so we can use constructor injection in such cases and remove @Component on top of UserConfigurations, else it will throw error because IOC don't know what to pass as parameters in the constructor
+
+Constructor binding technique requires that the main file should be annotated with @ConfigurationPropertiesScan

@@ -665,3 +665,11 @@ credentials are passed in authorization headers as Authorization: Basic <base64 
 It is sent in headers because it's a standard which all clients and companies follow, also if we send it in body then we have a problem in GET APIs
 
 Disadvantages are if HTTPS is not enforced, attacker can intercept and decode. Not suitable to large scale application as sending credentials creates overhead
+
+==> JWT (Json Web Token)
+
+Base64(Header) . Base64(Payload) . Base64( RSA( Base64(Header) . Base64(Payload) , private key ) )
+
+challenges with JWT:
+- token can be used by wrong people until expiry
+

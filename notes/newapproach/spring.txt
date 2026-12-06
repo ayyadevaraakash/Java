@@ -718,3 +718,5 @@ and then that class can be injected in any java file and used, Also in UserConfi
 In this technique, nested properties, lists, map etc are also possible. One more thing to note is, suppose we want to make all fields as final which is expected in most scenarios, so we can use constructor injection in such cases and remove @Component on top of UserConfigurations, else it will throw error because IOC don't know what to pass as parameters in the constructor
 
 Constructor binding technique requires that the main file should be annotated with @ConfigurationPropertiesScan
+❌
+✅

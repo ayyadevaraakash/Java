@@ -95,7 +95,7 @@ Heap = Young Generation + Old Generation
 Young Generation = Eden + Survivor space
 Survivor space = s0 + s1
 
-- Whenever an object is created it is first stored in young generation, now it might happen some are unreferenced and some are referenced
+- Whenever an object is created it is first stored in young generation (eden), now it might happen some are unreferenced and some are referenced
 - After a certain time GC will run, it will see whoever is unreferenced, it will delete those, now whoever is referenced will be moved to either s0 or s1 (Mark and Sweep Algorithm)
 - Next time again some new objects might be created and stored in young generation, again when GC will happen, same process will be followed, along with that whoever is stored in s0 will be moved to s1 and vice versa (alternate every time)
 - Now when objects are moving between s0 and s1, it's age increase every time, once it reaches a threshold it is "promoted" means, it is moved to old generation area (in java 8, threshold is 15)
@@ -316,7 +316,7 @@ Note: final List<Integer> means it will point to same data structure, addition a
 - interfaces can extend other multiple interfaces
 - Interface x = new ConcreteClass();
 - If you don't define anything, methods are public by default
-- methods cannot be private in interfaces
+- methods cannot be private in interfaces (till java 8)
 - fields are public, static, finally bydefault
 - concrete class implementing interface cannot make the access modifiers of any method narrower
 - If child of interface is abstract class, then there is no compulsion to provide implementation for all methods
@@ -331,9 +331,9 @@ Note: final List<Integer> means it will point to same data structure, addition a
 - we have implement Outer, Inner to give implementation for all methods
 - we can create nested interface inside our class, any access modifier is allowed for that
 
-+------------------------------+
-|   Abstraction vs. Interface  |
-+------------------------------+
++---------------------------------+
+|   Abstract Class vs. Interface  |
++---------------------------------+
 
 A = It can have both abstract and non abstract methods
 I = It can only have abstract methods upto java 7 (from java 8 it has default, private and static method)
@@ -579,7 +579,7 @@ SortedMap methods : headMap(till which key), tailMap(from which key), firstKey()
 
 NavigableMap methods : lowerEntry(key), lowerKey(key), floorEntry(key), floorKey(key), ceilingEntry(key), ceilingKey(key), higherEntry(key), higherKey(key), firstEntry(), lastEntry() etc
 
-I personally thing that NavigableMap methods can be used to perform binary search on an array, it can replicate upper bound and lower bound methods
+It cannot be used in binary search situation because it returns value instead of indices
 
 ==> Default Initial Sizes of Collection
 ArrayList - 0 (initial add makes it 10), every time grows by 1.5 times
@@ -892,7 +892,7 @@ It is a class which provides a variable storage to threads, once you create a ob
 
 Remember, in some ideas we saw we are going to use a single thread multiple times for different tasks, so in such a case if you want to clean up the data stored in that thread local variable, then you can call .remove()
 
-==> Virtual Thread (java 19 onwards)
+==> Virtual Thread (java 21)
 
 Till now whatever threads we have seen are known as "platform threads" which means, when a thread is created, it makes a system call and creates a thread at OS-level, there is a direct mapping between java thread and OS thread
 

@@ -1,0 +1,325 @@
++---------------+
+|   Data Types  |
++---------------+
+
+If we want to store some data in a computer, we have to inform the computer about what type of data we are giving, for example whether it is a number, sentence, etc. So, in a programming language these following types are there which convey what data is going to come
+
+PRIMITIVE: (which are fundamental and stored in stack as direct raw values)
+for storing numbers:
+int - 4 bytes
+long - 8 bytes
+float - 4 bytes
+double - 8 bytes
+
+for storing character:
+char - 2 bytes
+
+for storing yes/no kind of data:
+boolean - size varies, but it only holds true or false
+
+NON PRIMITIVE: (which are made from primitive data types and stored as objects in heap)
+
+for storing sentences or words:
+String - It is a object of class String
+Arrays - for storing data of same data type
+
++---------------+
+|   Variables   |
++---------------+
+
+It is a container where in we can store data
+
++---------------+
+|   Operators   |
++---------------+
+
+It is inbuilt symbols provided by java to do some mathematical operations
++ -> addition
+- -> subtraction
+and so on
+
++---------------------------+
+|   Conditional Statements  |
++---------------------------+
+
+If there is some condition, so we evaluate according to conditions by using IF ELSE block
+
++---------------+
+|     Loops     |
++---------------+
+
+If there is some repetitive task, so instead of writing the same code again and again, we can use loops to automate that, there are three types of loops, for loop - while loop - do while loop
+
++---------------+
+|     Arrays    |
++---------------+
+
+1D Array?
+It is a contiguous block of storage which holds the data of same data type
+
+2D Array?
+It creates a matrix of data of same data type
+
++----------------------+
+|   Class and Objects  |
++----------------------+
+
+A class is a blueprint for creation of an object. Suppose we have a problem related to employee, so we have to create a employee in the system first. An employee might have name, age etc, how to store this data? we need a structure which can hold name, age etc in one container, In such moment, we can create a class employee and it can hold all data once its object is created. Additionally it also supports methods by which we can run a block of code.
+
+Object is an instance of a class. Instance means -- looking at the class blueprint, a structure is created in memory which can hold the data and support the methods which was listed in the class.
+
++----------------+
+|   Constructor  |
++----------------+
+
+When a object is created, a method is called automatically which does not do anything and actually is not visible as well, such method is called as construtor. But why such method exists? Actually we can write that method by ourselves and as a result whenever a object is created, our code will run immediately at the creation.
+
+Constructor method name = Class name
+
+class Employee:
+	Employee() {
+		// code
+	}
+	
+Type of constructors?
+
+1. Default constructor - If we don't write any constructor, then also a constructor is created at run time and called which does not do anything, such constructor is called default constructor.
+
+2. No-arg constructor - Suppose we created a constructor by ourselves, but we are not taking any parameters and writing some code in the constructor.
+
+3. Parameterized Constructor - In this case, we create a constructor and take several parameters and write some code.
+
++-----------------+
+|   This Keyword  |
++-----------------+
+
+It is used to refer to the current object. We know that suppose we have a class
+
+class Employee:
+	id
+	name
+	
+Employee e1 (1, 'Akash')
+Employee e2 (2, 'Vijay')
+
+Now, see the below code
+
+class Employee:
+	id
+	name
+	
+	void run():
+		print(this.id)
+
+when we call e1.run()
+
+call goes to run() method, and e1 means "this", essentially it will
+this.id ==> e1.id
+
+similary when e2 will call same will happen, "this" will get converted to e2
+
++-------------------+
+|   Static Keyword  |
++-------------------+
+
+If we use static keyword on any field or method, it will become the property of class, it does not belong to any specific object.
+
+class Employee:
+	id
+	name
+	
+	static void run():
+		print("Hello")
+		
+now, we can see the that run() method is static, so it is not the property of any object
+
+how to call it?
+Employee.run()
+
+so we have call it directly by using class name
+
+Now, let's say if this is the scenario,
+
+class Employee:
+	id
+	name
+	
+	static void run():
+		print("Hello " + this.id)
+		
+see the above example and think, if run() belongs to class, then what will happen for "this.id"
+
+obviously it will give an error for this,
+"non-static variable this cannot be referenced from a static context"
+
++----------------+
+|   Inheritance  |
++----------------+
+
+Inheritance is a feature in Java that allows one class to use the properties and methods of another class. It helps us reuse code and reduces repeated code.
+
+Types of Inheritance:
+
+1. Single Inheritance: In this we create a class A, inside class A several methods will be there, now we create a class B which becomes the child of class A, so class B object will have access to both A's methods and fields as well as its own
+
+Parent obj = new Parent(); [VALID]
+Child obj = new Child(); [VALID]
+Child obj = new Parent(); [INVALID]
+
+Now, the most important case,
+Parent obj = new Child();
+
+this syntax is valid in java, It will create a object of child class but it will only have powers of parent class, maybe you did not understand this sentence, so I will demonstrate with an example
+
+class Parent:
+	run()
+	dance()
+	
+class Child extends Parent:
+	swim()
+	eat()
+	study()
+	dance()
+	
+In this, if you do,
+Parent obj = new Child()
+
+You can only call, run() and dance() method, because in this syntax you can only use Parent's power
+
+Another question that might come into your mind is, if we call dance() method, whose body will be executed? Remember that even though it can only run parent's method, but if override is happening child's method body will be executed
+
+2. Multilevel Inheritance
+
+class A
+class B extends A
+class C extends B
+
+so class C will have all fields and methods from C, B as well as A
+
+3. Hierarchical Inheritance
+
+class A
+class B extends A
+class C extends A
+
+Take some time and draw a figure for this, Again it's simple B has powers of A, C has powers of A
+
+4. Multiple Inheritance
+
+class A
+class B
+class C extends A, B
+
+In this you can see that C is trying to become super powerful, inheriting powers of both A and B, but it is not allowed in java (atleast using the concept of classes)
+
+5. Hybrid Inheritance
+
+Till now we have seen four types of inheritance, if we mix any two or three types of inheritance in a program, it is said as hybrid inheritance
+
++-------------------+
+|   Super Keyword   |
++-------------------+
+
+The super keyword in Java is used to refer to the parent class object. It is used to access the parent class variables, methods and constructors.
+
+1. Access parent class variables
+
+In child you can write, super.variableName
+
+2. Access parent class methods
+
+In child you can write, super.methodName()
+
+3. Access constructor of parent
+
+In child you can write, super(parameters if necessary);
+
++----------------------+
+|   Method Overriding  |
++----------------------+
+
+In inheritance, we saw parent and class concept, in continuation to that,
+
+If parent class has some method and child class has same method, then think for a while,
+
+class Parent:
+	run()
+	
+class Child extends Parent:
+	run()
+	
+defining the same method in child which parent has is called method overriding
+
++-----------------+
+|   Polymorphism  |
++-----------------+
+
+Poly means many, morphism means form, so one thing in many forms, In java it can be seen in the form of methods, same method, different forms
+
+We saw it already,
+1. Method overloading - In a single class, two methods with same name but different number of parameters OR different type of parameters
+
+class A:
+	run(int a)
+	run(int a, int b)
+	run(float a)
+	
+run(12,15)
+	
+This type of code has called method overloading, Now when we compile the program, run(12,15) matches itself to run(int a, int b), so in compile time it decides which method to call, therefore it is called "Compile Time Polymorphism"
+
+Now, an important question,
+class A:
+	int run(int a)
+	double run(int a)
+	
+Is this method overloading? NO, this code will give error "You defined the same method twice", two methods are different only based on two things
+
+1. name of method
+2. type / number of parameters
+
+"change of return type is of no use"
+
+2. Method Overriding - If there is a parent class and a child class, both have definition for a same method with same type parameters as well (means it should be identical), then it is called method overriding
+
+now,
+Parent obj = new Parent();
+obviously parent's run() method will be called
+
+Child obj = new Child();
+obviously child's run() method will be called
+
+Parent obj = new Child();
+now think, which run() will be called? obj data type is Parent, but in RAM, child's object is created
+
+The answer is => child's run() method will be called, this is called "runtime polymorphism" because in compile time there is no way for compiler to understand which run() I have to call, only when run button is pressed,
+
+1. It will create obj of data type Parent
+2. It will create child in RAM of Child type
+3. It will call child's method
+
++------------------+
+|   Encapsulation  |
++------------------+
+
+Encapsulation is the process of keeping related things together, suppose we are given a problem of doing some payment related work, we will create a class Payment, and write all fields and methods related to that in that class, this process is simply called Encapsulation
+
+I know this feels common sense, but this is encapsulation. Because technically speaking I can write the following as well,
+
+class Animal:
+	add(int a, int b)
+	
+It is not making any sense, you did not keep related things together
+
+Now, suppose we are dealing with payments, the class would look like
+
+class Payment:
+	int cardNumber
+	int amountToBeDebited
+	pay()
+	
+Now, since you kept all payment related things together, you can simply make those fields and methods private which you don't want to expose to other packages or services, so if you think about it, Encapsulation gave you a opportunity to do "Data Hiding"
+
++----------------+
+|   Abstraction  |
++----------------+

@@ -323,3 +323,236 @@ Now, since you kept all payment related things together, you can simply make tho
 +----------------+
 |   Abstraction  |
 +----------------+
+
+Abstraction is an OOP concept that hides internal implementation details and shows only the essential features of an object to the user.
+
+We can achieve abstraction by two ways,
+
+1. Abstract Classes
+
+abstract class Parent:
+	# some code
+
+since Parent is an abstract class, it should not contain any implementation, so whatever methods you declare in abstract class will be "abstract" in nature
+
+abstract class Parent:
+	abstract void run();
+	
+now whoever is going to be the child of this class will have to give implementation for the abstract methods declared in the parent
+
+class Child extends Parent:
+	void run():
+		print("running")
+		
+Since abstract class does not have implementation, so "we cannot create objects of abstract class"
+
+But now, there's a twist, by using abstract class, you cannot achieve 100% abstraction, why?
+
+Because in java, normal methods are also allowed in abstract classes, so
+
+abstract classes = abstract methods + normal & static methods + constructor
+
+"constructor is allowed in abstract class", when we create object of child, parent constructor will be called automatically
+
+"abstract methods cannot be private or static" - means if we make it private or static, how someone else will provide the implementation
+
+2. Interfaces
+
+Interfaces can give 100% abstraction, this sentence is partially true, because of java 8 release
+
+before java 8
+- interfaces can give 100% abstraction, can only have abstract methods
+
+after java 8
+- interfaces cannot give 100% abstraction
+- default methods allowed
+- static methods allowed
+- private method allowed (java 9)
+
+Now, let's focus on some concepts,
+
+1. we cannot create objects of interface
+2. it cannot have constructor
+3. variables are bydefault "public static final", it should be initialized with declaration
+4. static methods allowed
+
+Now, there's a shocking thing, "Multiple Inheritance is now allowed in Java using interfaces"
+
+interface A:
+	default method fun()
+	
+interface B:
+	default method run()
+	
+class C implements A, B:
+	# code
+
+object of C, can call fun() and run() both, now the problem comes, what if the following situation comes up,
+
+interface A:
+	default method fun()
+	
+interface B:
+	default method fun()
+	
+class C implements A, B:
+	# code
+
+object of C, which fun() will get called? Obviously an error will come, because compiler will get confused, some people call it "diamond problem", although it is not pure diamond problem, but the concept is somewhat same
+
+How to solve this now?
+- You have to create a method fun() in C as well and write some implementation, or call some parent's method from there using super keyword, Although syntax will look little different
+
+class C implements A, B:
+	method fun():
+		A.super.fun();
+
++--------------------+
+|   WRAPPER CLASSES  |
++--------------------+
+
+In java, we have collection framework which is very important for solving any problem or storing data, but the problem is, it works on object
+
+Now let's say we want to store a group of integers, but we cannot use ArrayList because it does not support int
+
+Wrapper classes are classes which are created to give one-to-one corresspondence between primitive data types and classes / objects
+
+int -> Integer class
+float -> Float class
+long -> Long class
+char -> Character class
+boolean -> Boolean class
+etc
+
+Boxing Process: converting normal int to Integer
+
+int a = 10;
+Integer obj = Integer.valueOf(a);
+
+Autoboxing: automatic process of boxing
+
+int a = 10;
+Integer obj = a;
+
+Unboxing: object to primitive
+
+Integer obj = 10;
+int a = obj.intValue();
+
+Auto unboxing: automatic process of unboxing
+
+Integer obj = 10;
+int a = obj;
+
++-------------+
+|   GENERICS  |
++-------------+
+
+Generics in Java allow us to write classes, interfaces, and methods that work with different data types while maintaining type safety.
+
+- Generic Class
+
+Suppose we want to create a container where we can store some objects which can either be Integer, String etc, so we should make it generic in nature
+
+class Box<T> {
+    T value;
+
+    void setValue(T value) {
+        this.value = value;
+    }
+
+    T getValue() {
+        return value;
+    }
+}
+
+Now you can create Box<Integer> or Box<String> as per your need, whatever data type is written in angular brackets will be replaced by Integer in class definition
+
+- Generic Method
+
+public <T> void display(T value) {
+	System.out.println(value);
+}
+
+obj.<Integer>display(12) or simply obj.display(12)
+
+Generics can also be used in some other styles:
+
+If you wrote <?> it means anything can come
+
+If you wrote <? extends Number> it means Number itself or any subclasses can come
+
+If you wrote <? super Number> it means Number itself or any superclass of it
+
+There is a concept called as "Type Erasure" which means that, Data Types are erased in runtime in java, that is,
+
+List<Integer> will get converted to List while running
+
+so, there comes a good question for you,
+
+class A:
+	void run(List<Integer> obj)
+	void run(List<String> obj)
+	
+is this method overloading? NO, because once you press run button, compiler will see the following,
+
+class A:
+	void run(List obj)
+	void run(List obj)
+	
+we can clearly see it is not satisfying the method overload conditions, so it will give an error for duplicate method
+
++------------------------+
+|   EXCEPTION HANDLING   |
++------------------------+
+
+Exception Handling in Java is a mechanism used to handle runtime errors so that the normal flow of a program can continue.
+
+Types of Exceptions
+- Exception: It is a kind of problem which is recoverable and we can do something for it
+- Error: It is a kind of problem which we cannot solve by our programming skills, example JVM issue, system issue etc
+
+Please open this link: https://miro.medium.com/v2/1*dK0sEcnhdaCxjkLuI1N4zQ.jpeg
+
+Somehow remember this chart, atleast some part of it, 1 example of each kind of exception, "ArithmeticException" is a kind of "RuntimeException"
+
+Now, we learned that Error cannot be solved by us, but Exception can be solved by us, so let's dive in to it
+
+Types of Exception
+- Checked Exception
+
+Checked exceptions are checked by the compiler at compile time. When we type the code in IDE, we will see a red color line will come, that is checked exception, earlier days red-color line feature was not there, so we used to detect those errors by compiling the program by using "javac" command, then we will come to know those exceptions, therefore it is also called "compile time exception"
+
+You must either handle them using try-catch or declare them using throws.
+
+- Unchecked Exception
+
+Unchecked exceptions occur at runtime. The compiler does not force us to handle them. It is also called "Runtime Exception"
+
+Some important blocks
+try - Contains code that may throw an exception
+catch - Handles the exception
+finally - Executes after try/catch, with limited termination exceptions
+throw - Explicitly throws an exception
+throws - Declares possible exceptions in a method signature
+
+I am expecting that you have already done the practical of this, so let's move to tricky questions
+
+can we write try without catch or finally?
+NO, try always requires either a catch block or finally block
+
+throw keyword in used in normal code line to throw some exception forcefully by ourselves
+
+throws keyword is used in method signature to declare that "this method might throw so and so exception", so the calling method can handle it appropriately
+
+You can also create an exception by yourself, how?
+You can create a simple class and make it child of Exception class to make a exception of yourself, please research about it and write a program out of it
+
+There is a modern way of writing try block which is "try with resources"
+Java provides try-with-resources to automatically close resources such as files and database connections. This syntax allows try to be alone without need of a catch or finally block
+
+Now another tricky question,
+
+If parent class has a method, and child class also has the same method, i.e method overriding, Now if parent method is throwing some checked exception, then child can only throw equal to or child exception of that
+
+But the same rule does not apply for unchecked exception
